@@ -1,4 +1,6 @@
 /public/
 /resources/_gen/
 /.hugo_build.lock
-
+.agents
+.agent-review
+skills-lock.json

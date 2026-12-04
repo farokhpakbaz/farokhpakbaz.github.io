@@ -4661,3 +4661,107 @@ html[data-app="true"] {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Homepage clarity refinement: readable evidence, stable interactions, denser rhythm. */
+.hero-meta,
+.hero-signals dt,
+.stack-caption,
+.stack-titlebar,
+.stack-number,
+.stack-path,
+.stack-layer li,
+.stack-pipeline,
+.project-tags span,
+.project-type,
+.facts dt,
+.note-card time,
+.site-footer {
+  font-size: 11px;
+}
+
+.hero-signals dd {
+  margin-top: 0.3rem;
+  font-size: 12px;
+}
+
+.project-tags span,
+.stack-layer li {
+  padding: 0.28rem 0.52rem;
+  letter-spacing: 0.055em;
+}
+
+.stack-layer li {
+  border-color: transparent;
+  background: var(--bg-raised);
+  color: var(--muted);
+}
+
+.stack-number {
+  color: var(--muted);
+}
+
+.stack-layer {
+  min-height: 360px;
+}
+
+.project-row {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.read-more i {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.note-card a {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hero .button {
+  font-size: 11px;
+}
+
+@media (hover: hover) {
+  a.project-row:hover {
+    padding-inline: 0;
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 72%, transparent);
+  }
+
+  .stack-layer:hover {
+    box-shadow: inset 0 3px 0 color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+
+  .note-card a:hover {
+    box-shadow: inset 0 3px 0 color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+
+  .note-card a:hover .read-more i {
+    margin-left: 0;
+    transform: translateX(0.35rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .project-row,
+  .project-row--capability {
+    padding-block: 1.35rem;
+  }
+
+  .stack-layer {
+    min-height: 0;
+    padding: 1.25rem 1rem;
+  }
+
+  .stack-path {
+    margin-bottom: 2.25rem;
+  }
+
+  .stack-layer ul {
+    margin-top: 1.35rem;
+  }
+}

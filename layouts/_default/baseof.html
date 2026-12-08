@@ -427,10 +427,10 @@
         <span aria-hidden="true">{{ "<" }}</span>{{ site.Params.handle }}<span aria-hidden="true"> /&gt;</span>
       </a>
       <nav class="nav-links" id="site-navigation" data-site-navigation aria-label="Main menu">
-        <a href="{{ site.Home.RelPermalink }}#work" data-nav-section="work">work</a>
-        <a href="{{ site.Home.RelPermalink }}#stack" data-nav-section="stack">stack</a>
-        <a href="{{ site.Home.RelPermalink }}#about" data-nav-section="about">about</a>
-        <a href="{{ "notes/" | relURL }}"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>notes</a>
+        <a href="{{ site.Home.RelPermalink }}#work" data-nav-section="work">Work</a>
+        <a href="{{ site.Home.RelPermalink }}#stack" data-nav-section="stack">Stack</a>
+        <a href="{{ site.Home.RelPermalink }}#about" data-nav-section="about">About</a>
+        <a href="{{ "notes/" | relURL }}"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>Notes</a>
       </nav>
       <div class="header-actions">
         <div class="matrix-launcher" data-matrix-launcher>
@@ -471,7 +471,7 @@
             </button>
           </div>
         </div>
-        <button class="focus-toggle" type="button" data-player-toggle aria-controls="focus-player" aria-expanded="false">
+        <button class="focus-toggle" type="button" data-player-toggle aria-label="Focus audio" aria-controls="focus-player" aria-expanded="false">
           <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>focus radio</span>
         </button>

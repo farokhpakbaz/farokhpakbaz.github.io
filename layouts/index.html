@@ -1,192 +1,97 @@
 {{ define "main" }}
 <div class="portfolio-home">
-<section class="hero" aria-labelledby="intro-title">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="home-byline">{{ site.Params.displayName }} <span aria-hidden="true">/</span> {{ site.Params.role }}</p>
-      <h1 id="intro-title">Reliable infrastructure, <em>from</em> Linux to Kubernetes.</em></h1>
-      <p class="lede">I’m {{ site.Params.name }}. I build and operate platforms, automate delivery, and make production systems easier to observe.</p>
-      <div class="hero-actions">
-        <a class="button button--primary" href="#work">explore my work <span aria-hidden="true">↓</span></a>
-        <a class="button button--quiet" href="{{ "about/" | relURL }}">operator profile <span aria-hidden="true">→</span></a>
+  <section class="home-hero" aria-labelledby="intro-title">
+    <div class="home-hero__copy">
+      <p class="home-label">DevOps &amp; platform engineering</p>
+      <h1 id="intro-title">Infrastructure built <em>to be operated.</em></h1>
+      <p>I build Linux and Kubernetes platforms, automate delivery, and help teams see what’s happening in production.</p>
+      <a class="home-action home-action--primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+    </div>
+    <svg class="home-hero__diagram" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="home-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M24 0H0V24" fill="none" stroke="currentColor"/>
+        </pattern>
+      </defs>
+      <rect x="12" y="12" width="396" height="276" rx="8" fill="url(#home-grid)" opacity=".28"/>
+      <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5">
+        <path d="m63 180 147-66 147 66-147 66z M63 180v18l147 66 147-66v-18 M210 246v18"/>
+        <path d="m63 131 147-66 147 66-147 66z M63 131v18l147 66 147-66v-18 M210 197v18"/>
+        <path d="M210 114v-28 M103 110V70h-42 M317 110V70h42" stroke-dasharray="4 5"/>
+        <path class="home-hero__signal" d="m63 82 147-66 147 66-147 66z M63 82v18l147 66 147-66V82 M210 148v18"/>
+        <path class="home-hero__signal" d="m157 81 53-24 53 24-53 24z M210 57v48 M157 81h106"/>
+      </g>
+      <g class="home-hero__signal" fill="currentColor">
+        <circle cx="61" cy="70" r="3"/><circle cx="359" cy="70" r="3"/><circle cx="210" cy="105" r="3"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="home-section" id="work" aria-labelledby="work-title">
+    <p class="home-label">01 / Work</p>
+    <h2 id="work-title">Selected work</h2>
+    <article class="home-feature">
+      <div>
+        <p class="home-label">Featured project</p>
+        <h3>Safe Kubernetes node upgrades</h3>
+        <p>An interactive Bash utility for controlled upgrades across worker and control-plane nodes.</p>
       </div>
-      <dl class="hero-signals" aria-label="Engineering approach">
-        <div><dt>foundation</dt><dd>Linux-first</dd></div>
-        <div><dt>scope</dt><dd>platform → data</dd></div>
-        <div><dt>method</dt><dd>automate → observe</dd></div>
-      </dl>
-    </div>
-    <figure class="home-blueprint">
-      <figcaption><span>Infrastructure map</span></span><span aria-hidden="true">FIG. 01</span></figcaption>
-      <ol></ol>
-        <li><span>01</span></span><div><strong>Systems</strong></strong><small>Linux</small> · networks · storage</small></div></li>
-        <li><span></span>02</span><div><strong>Platform</strong></strong><small>Kubernetes · containers · automation</small></div></li>
-        <li><span>03</</span>span><div><strong>Operations</strong></strong><small>Delivery · observ</small>ability · reliability</small></div></li>
-      </ol>
-    </figure>
-  </div>
-  <div class="hero-meta">
-    <span>LOCAL TIME <strong data-local-time>--:--:--</strong> {{ site.Params.timezoneLabel }}</span>
-    <span class="scroll-cue">scroll to explore <i aria-hidden="true">↓</i></span>
-  </div>
-</section>
-
-<section class="section work" id="work" aria-labelledby="work-title">
-  <div class="section-heading">
-    <p class="section-index">01 / engineering domains</p>
-    <h2 id="work-title">From shell to cluster<span class="punctuation">.</span></h2>
-    <p>I work across the operational stack, connecting solid systems fundamentals with automation and reliable delivery.</p>
-  </div>
-
-  <div class="project-list">
-    <a class="project-row" href="https://www.linkedin.com/pulse/interactive-bash-script-safe-custom-kubernetes-node-mehdi-frzzf" target="_blank" rel="noopener">
-      <span class="project-number">01</span>
-      <span class="project-main">
-        <strong>Safe Kubernetes node upgrades</strong>
-        <small>An interactive Bash utility for controlled upgrades across worker and control-plane nodes.</small>
-      </span>
-      <span class="project-tags"><span>Kubernetes</span><span>Bash</span><span>containerd</span></span>
-      <span class="project-arrow" aria-hidden="true">↗</span>
-    </a>
-    <article class="project-row project-row--capability">
-      <span class="project-number">02</span>
-      <span class="project-main">
-        <strong>Infrastructure as code & automation</strong>
-        <small>Turning provisioning, configuration, and operational procedures into repeatable workflows.</small>
-      </span>
-      <span class="project-tags"><span>Terraform</span><span>Ansible</span><span>Python</span><span>Go</span></span>
-      <span class="project-type">capability</span>
+      <div class="home-feature__links">
+        <a class="home-action" href="https://www.linkedin.com/pulse/interactive-bash-script-safe-custom-kubernetes-node-mehdi-frzzf" target="_blank" rel="noopener">
+          Read the project write-up on LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a class="home-inline" href="{{ site.Params.github }}" target="_blank" rel="noopener">
+          Browse more work on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </article>
-    <article class="project-row project-row--capability">
-      <span class="project-number">03</span>
-      <span class="project-main">
-        <strong>Linux systems & infrastructure</strong>
-        <small>Administration and troubleshooting across compute, networking, storage, and virtualized environments.</small>
-      </span>
-      <span class="project-tags"><span>Linux</span><span>Network</span><span>Storage</span><span>Virtualization</span></span>
-      <span class="project-type">capability</span>
-    </article>
-    <a class="project-row" href="{{ site.Params.github }}" target="_blank" rel="noopener">
-      <span class="project-number">04</span>
-      <span class="project-main">
-        <strong>Delivery pipelines & operational code</strong>
-        <small>CI/CD workflows, deployment automation, infrastructure experiments, and tools shared in public.</small>
-      </span>
-      <span class="project-tags"><span>CI/CD</span><span>Jenkins</span><span>Git</span><span>Code</span></span>
-      <span class="project-arrow" aria-hidden="true">↗</span>
-    </a>
-  </div>
-</section>
+  </section>
 
-<section class="section stack" id="stack" aria-labelledby="stack-title">
-  <div class="section-heading section-heading--row">
-    <div>
-      <p class="section-index">02 / operating stack</p>
-      <h2 id="stack-title">The whole system<span class="punctuation">.</span></h2>
-    </div>
-    <p class="stack-caption">layers I build, automate,<br>connect, and operate</p>
-  </div>
+  <section class="home-section" id="stack" aria-labelledby="stack-title">
+    <p class="home-label">02 / Stack</p>
+    <h2 id="stack-title">How I work</h2>
+    <ol class="home-practices" role="list">
+      <li><span class="home-label" aria-hidden="true">01</span><h3>Start with the system</h3><p>Understand the Linux, network, and storage constraints before choosing what to build on top.</p></li>
+      <li><span class="home-label" aria-hidden="true">02</span><h3>Make changes repeatable</h3><p>Use tools like Ansible, Terraform, and CI/CD to make provisioning and releases easier to review and reproduce.</p></li>
+      <li><span class="home-label" aria-hidden="true">03</span><h3>Close the feedback loop</h3><p>Use metrics, logs, and alerts to see how changes behave in production and diagnose problems faster.</p></li>
+    </ol>
+  </section>
 
-  <div class="stack-console">
-    <div class="stack-titlebar">
-      <span><i aria-hidden="true"></i> farokh@ops:~/stack</span>
-      <span>healthy · ready</span>
+  <section class="home-section" id="about" aria-labelledby="about-title">
+    <p class="home-label">03 / About</p>
+    <div class="home-split">
+      <h2 id="about-title">About me</h2>
+      <div>
+        <p>I’m {{ site.Params.name }}, a DevOps engineer based in {{ site.Params.location }}. I came to platform engineering through Linux systems administration. I still approach it from the operator’s side: what will it take to deploy, diagnose, and maintain this?</p>
+        <a class="home-inline" href="{{ "about/" | relURL }}">Read my full profile <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <div class="stack-grid">
-      <article class="stack-layer">
-        <span class="stack-number">01</span>
-        <p class="stack-path">/systems</p>
-        <h3>Foundation</h3>
-        <p>Administration, diagnosis, performance, and the fundamentals underneath every platform.</p>
-        <ul><li>Linux</li><li>Bash</li><li>Networking</li><li>Storage</li><li>Virtualization</li></ul>
-      </article>
-      <article class="stack-layer">
-        <span class="stack-number">02</span>
-        <p class="stack-path">/automation</p>
-        <h3>Repeatability</h3>
-        <p>Code and configuration that turn manual operations into predictable, reviewable systems.</p>
-        <ul><li>Python</li><li>Golang</li><li>Ansible</li><li>Terraform</li></ul>
-      </article>
-      <article class="stack-layer">
-        <span class="stack-number">03</span>
-        <p class="stack-path">/runtime</p>
-        <h3>Platforms</h3>
-        <p>Containerized workloads and orchestration built for controlled change and resilient operation.</p>
-        <ul><li>Containers</li><li>Docker</li><li>Kubernetes</li><li>Helm</li></ul>
-      </article>
-      <article class="stack-layer">
-        <span class="stack-number">04</span>
-        <p class="stack-path">/delivery</p>
-        <h3>Flow</h3>
-        <p>Delivery paths that make changes traceable, repeatable, and safe to move into production.</p>
-        <ul><li>CI/CD</li><li>Jenkins</li><li>Git</li><li>Automation</li></ul>
-      </article>
-      <article class="stack-layer">
-        <span class="stack-number">05</span>
-        <p class="stack-path">/operations</p>
-        <h3>Feedback</h3>
-        <p>Signals and operational context that replace guesswork with observable system behavior.</p>
-        <ul><li>Prometheus</li><li>Grafana</li><li>ELK</li><li>Zabbix</li><li>Sentry</li></ul>
-      </article>
-    </div>
-    <div class="stack-pipeline" aria-label="Infrastructure delivery flow">
-      <span>bare metal / VM</span><i aria-hidden="true">→</i><span>provision</span><i aria-hidden="true">→</i><span>configure</span><i aria-hidden="true">→</i><span>deploy</span><i aria-hidden="true">→</i><span>observe</span>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section about" id="about" aria-labelledby="about-title">
-  <div class="section-heading">
-    <p class="section-index">03 / operator profile</p>
-    <h2 id="about-title">Systems thinking,<br>operations grounded<span class="punctuation">.</span></h2>
-  </div>
-  <div class="about-grid">
-    <div class="about-copy">
-      <p>I’m a DevOps engineer with a Linux systems foundation and hands-on experience building Kubernetes platforms, highly available data services, delivery pipelines, and observability systems.</p>
-      <p>I work across the whole operational path—from network, storage, and database constraints to orchestration, automation, production reliability, and incident diagnosis.</p>
-      <a class="text-link" href="{{ "about/" | relURL }}">read the longer version <span aria-hidden="true">→</span></a>
+  <section class="home-section" aria-labelledby="notes-title">
+    <p class="home-label">04 / Writing</p>
+    <div class="home-section__heading">
+      <h2 id="notes-title">Field notes</h2>
+      <a class="home-inline" href="{{ "notes/" | relURL }}">All notes <span aria-hidden="true">→</span></a>
     </div>
-    <dl class="facts">
-      <div><dt>Foundation</dt><dd>Linux / network / storage / virtualization</dd></div>
-      <div><dt>Code</dt><dd>Bash / Python / Golang</dd></div>
-      <div><dt>Automate</dt><dd>Ansible / Terraform / CI/CD</dd></div>
-      <div><dt>Platform</dt><dd>Docker / containerd / Kubernetes / Helm</dd></div>
-      <div><dt>Data</dt><dd>PostgreSQL / MariaDB / Redis / Kafka</dd></div>
-      <div><dt>Observe</dt><dd>Prometheus / Grafana / ELK / Zabbix</dd></div>
-      <div><dt>Based</dt><dd>{{ site.Params.location }}</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section latest" aria-labelledby="notes-title">
-  <div class="section-heading section-heading--row">
-    <div>
-      <p class="section-index">04 / field notes</p>
-      <h2 id="notes-title">From the runbook<span class="punctuation">.</span></h2>
-    </div>
-    <a class="text-link" href="{{ "notes/" | relURL }}">all notes →</a>
-  </div>
-  <div class="note-grid">
-    {{ range first 3 (where site.RegularPages "Section" "notes") }}
-    <article class="note-card">
-      <a href="{{ .RelPermalink }}">
+    <div class="home-notes">
+      {{ range first 3 (where site.RegularPages "Section" "notes") }}
+      <article>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-        <h3>{{ .Title }}</h3>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p>{{ .Description }}</p>
-        <span class="read-more">read note <i aria-hidden="true">→</i></span>
-      </a>
-    </article>
-    {{ end }}
-  </div>
-</section>
+      </article>
+      {{ end }}
+    </div>
+  </section>
 
-<section class="contact" aria-labelledby="contact-title">
-  <p class="code-comment">// automate the routine · observe the important · document the dangerous</p>
-  <h2 id="contact-title">Let’s make production<br><em>predictable.</em></h2>
-  <div class="contact-actions">
-    <a class="contact-link" href="{{ site.Params.linkedin }}" target="_blank" rel="me noopener">connect on LinkedIn <span aria-hidden="true">↗</span></a>
-    <a class="contact-link contact-link--quiet" href="{{ site.Params.github }}" target="_blank" rel="me noopener">inspect GitHub <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
+  <section class="home-section home-contact" aria-labelledby="contact-title">
+    <div>
+      <p class="home-label">05 / Contact</p>
+      <h2 id="contact-title">Let’s talk infrastructure.</h2>
+      <p>Have a question about a project or want to work together?</p>
+    </div>
+    <a class="home-action home-action--primary" href="{{ site.Params.linkedin }}" target="_blank" rel="me noopener">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+  </section>
 </div>
 {{ end }}

@@ -1,12 +1,11 @@
 {{ define "main" }}
+<div class="portfolio-home">
 <section class="hero" aria-labelledby="intro-title">
-  <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ site.Params.status }}</div>
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="code-comment">// linux · automation · platform engineering</p>
-      <h1 id="intro-title">{{ site.Params.displayName }}<span class="cursor" aria-hidden="true"></span></h1>
-      <p class="hero-name">{{ site.Params.name }}</p>
-      <p class="lede">I engineer <em>reliable, scalable infrastructure</em>—from Linux, networks, and storage to Kubernetes, automation, observability, and CI/CD.</p>
+      <p class="home-byline">{{ site.Params.displayName }} <span aria-hidden="true">/</span> {{ site.Params.role }}</p>
+      <h1 id="intro-title">Reliable infrastructure, <em>from</em> Linux to Kubernetes.</em></h1>
+      <p class="lede">I’m {{ site.Params.name }}. I build and operate platforms, automate delivery, and make production systems easier to observe.</p>
       <div class="hero-actions">
         <a class="button button--primary" href="#work">explore my work <span aria-hidden="true">↓</span></a>
         <a class="button button--quiet" href="{{ "about/" | relURL }}">operator profile <span aria-hidden="true">→</span></a>
@@ -17,16 +16,14 @@
         <div><dt>method</dt><dd>automate → observe</dd></div>
       </dl>
     </div>
-    <div class="identity-card" aria-label="Profile details">
-      <div class="line"><span class="line-number">01</span><span><b>kind</b><i>:</i> Engineer</span></div>
-      <div class="line"><span class="line-number">02</span><span><b>metadata</b><i>:</i></span></div>
-      <div class="line"><span class="line-number">03</span><span class="indent">role<i>:</i> <q>{{ site.Params.role }}</q></span></div>
-      <div class="line"><span class="line-number">04</span><span class="indent">basedIn<i>:</i> <q>{{ site.Params.location }}</q></span></div>
-      <div class="line"><span class="line-number">05</span><span><b>spec</b><i>:</i></span></div>
-      <div class="line"><span class="line-number">06</span><span class="indent">systems<i>:</i> [<q>Linux</q>, <q>Network</q>, <q>Storage</q>]</span></div>
-      <div class="line"><span class="line-number">07</span><span class="indent">automation<i>:</i> [<q>Bash</q>, <q>Python</q>, <q>Go</q>]</span></div>
-      <div class="line"><span class="line-number">08</span><span class="indent">platforms<i>:</i> [<q>Docker</q>, <q>Kubernetes</q>]</span></div>
-    </div>
+    <figure class="home-blueprint">
+      <figcaption><span>Infrastructure map</span></span><span aria-hidden="true">FIG. 01</span></figcaption>
+      <ol></ol>
+        <li><span>01</span></span><div><strong>Systems</strong></strong><small>Linux</small> · networks · storage</small></div></li>
+        <li><span></span>02</span><div><strong>Platform</strong></strong><small>Kubernetes · containers · automation</small></div></li>
+        <li><span>03</</span>span><div><strong>Operations</strong></strong><small>Delivery · observ</small>ability · reliability</small></div></li>
+      </ol>
+    </figure>
   </div>
   <div class="hero-meta">
     <span>LOCAL TIME <strong data-local-time>--:--:--</strong> {{ site.Params.timezoneLabel }}</span>
@@ -191,4 +188,5 @@
     <a class="contact-link contact-link--quiet" href="{{ site.Params.github }}" target="_blank" rel="me noopener">inspect GitHub <span aria-hidden="true">↗</span></a>
   </div>
 </section>
+</div>
 {{ end }}

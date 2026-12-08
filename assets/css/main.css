@@ -4765,3 +4765,118 @@ html[data-app="true"] {
     margin-top: 1.35rem;
   }
 }
+
+/* Portfolio homepage: editorial hero and infrastructure blueprint. */
+.portfolio-home .hero {
+  min-height: auto;
+  padding: clamp(2.5rem, 7vw, 6rem) 0 1.5rem;
+}
+
+.portfolio-home .hero-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  margin: 0 0 2rem;
+}
+
+.home-byline {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.home-byline span,
+.portfolio-home .hero h1 em {
+  color: var(--accent);
+}
+
+.portfolio-home .hero h1 {
+  font: 650 clamp(2.25rem, 5.2vw, 4.75rem)/1.04 system-ui, sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.portfolio-home .hero h1 em {
+  font-style: normal;
+}
+
+.portfolio-home .lede {
+  max-width: 48ch;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.portfolio-home :is(.button, .contact-link) {
+  min-height: 48px;
+  font-size: 0.875rem;
+}
+
+.portfolio-home .hero-signals dd {
+  font-size: 0.875rem;
+  white-space: normal;
+}
+
+.home-blueprint {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px), var(--bg-raised);
+  background-size: 2rem 2rem;
+}
+
+.home-blueprint figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.home-blueprint ol {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.home-blueprint li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+}
+
+.home-blueprint li:not(:last-child)::after {
+  position: absolute;
+  top: 100%;
+  left: 1.75rem;
+  height: calc(1.25rem + 2px);
+  border-left: 1px dashed var(--accent);
+  content: "";
+}
+
+.home-blueprint li > span { color: var(--accent); }
+.home-blueprint strong, .home-blueprint small { display: block; }
+.home-blueprint small { color: var(--muted); font-size: 0.875rem; }
+
+.portfolio-home :is(.stack-layer > p:not(.stack-path), .project-main small, .note-card p) {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .portfolio-home .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-home .hero-actions { display: flex; }
+  .portfolio-home .section { padding-block: 4rem; }
+  .portfolio-home :is(.section-heading h2, .contact h2) {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.12;
+  }
+  .portfolio-home .hero-signals dt { font-size: 0.75rem; }
+}
